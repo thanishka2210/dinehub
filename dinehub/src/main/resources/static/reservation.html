@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>DineHub - Reservation</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">Dine<span>Hub</span></div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="reservation.html" class="active">Reserve</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html">Cart</a>
+        <a href="login.html">Login</a>
+
+        <span id="userGreet"></span>
+    </div>
+</div>
+
+<div class="section page-bg reserve-bg">
+
+    <div class="form-box">
+
+        <h2 style="color:cadetblue;">Book Your Table</h2>
+
+        <div id="msg" style="display:none"></div>
+
+        <form id="reservationForm" onsubmit="return validateReservation(event)">
+
+            <input
+            type="text"
+            id="name"
+            placeholder="Full Name"
+            required>
+
+            <input
+            type="email"
+            id="email"
+            placeholder="Email"
+            required>
+
+            <input
+            type="tel"
+            id="phone"
+            placeholder="Phone Number"
+            required>
+
+            <input
+            type="date"
+            id="date"
+            required>
+
+            <input
+            type="time"
+            id="time"
+            required>
+
+            <select id="guests" required>
+
+                <option value="">Number of Guests</option>
+
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6</option>
+                <option>7</option>
+                <option>8</option>
+
+            </select>
+
+            <button
+            type="submit"
+            class="btn">
+
+            Confirm Booking
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<div class="footer">
+
+<p>&copy; 2026 <span>DineHub</span>. All rights reserved.</p>
+
+</div>
+
+<script>
+
+function validateReservation(event){
+
+    event.preventDefault();
+
+    const bookingDate = document.getElementById("date").value;
+
+    if(bookingDate==""){
+
+        Swal.fire({
+            icon:"warning",
+            title:"Select Date",
+            text:"Please select a booking date."
+        });
+
+        return false;
+
+    }
+
+    const selectedDate = new Date(bookingDate);
+
+    selectedDate.setHours(0,0,0,0);
+
+    const today = new Date();
+
+    today.setHours(0,0,0,0);
+
+    const maxDate = new Date();
+
+    maxDate.setHours(0,0,0,0);
+
+    maxDate.setDate(today.getDate()+3);
+
+    // Past date or today
+    if(selectedDate <= today){
+
+        Swal.fire({
+
+            icon:"error",
+
+            title:"Invalid Booking Date",
+
+            text:"You have selected a completed or today's date. Please select a future date."
+
+        });
+
+        document.getElementById("date").value="";
+
+        return false;
+
+    }
+
+    // More than 3 days
+    if(selectedDate > maxDate){
+
+        Swal.fire({
+
+            icon:"warning",
+
+            title:"Booking Not Allowed",
+
+            text:"Bookings are accepted only for the next 3 days."
+
+        });
+
+        document.getElementById("date").value="";
+
+        return false;
+
+    }
+
+    // Continue with your existing reservation function
+    doReservation(event);
+
+    return true;
+
+}
+
+</script>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

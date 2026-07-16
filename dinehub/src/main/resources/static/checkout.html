@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<title>DineHub - Checkout</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.checkout-box{
+
+width:70%;
+margin:40px auto;
+background:white;
+padding:40px;
+border-radius:15px;
+box-shadow:0 0 20px rgba(0,0,0,.15);
+
+}
+
+.checkout-box h2{
+
+text-align:center;
+color:#ff6b35;
+margin-bottom:25px;
+
+}
+
+.checkout-box input,
+.checkout-box textarea{
+
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:8px;
+font-size:16px;
+
+}
+
+.payment{
+
+margin-top:20px;
+
+}
+
+.payment label{
+
+display:block;
+padding:8px;
+
+}
+
+.bill{
+
+margin-top:25px;
+padding:20px;
+background:#fff4e6;
+border-radius:10px;
+
+}
+
+.place-btn{
+
+width:100%;
+margin-top:25px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+<div class="logo">
+
+Dine<span>Hub</span>
+
+</div>
+
+<div class="nav-links">
+
+<a href="index.html">Home</a>
+<a href="menu.html">Menu</a>
+<a href="cart.html">Cart</a>
+
+<span id="userGreet"></span>
+
+</div>
+
+</div>
+
+<div class="checkout-box">
+
+<h2>Delivery Details</h2>
+
+<input
+type="text"
+id="name"
+placeholder="Full Name">
+
+<input
+type="text"
+id="phone"
+placeholder="Mobile Number">
+
+<textarea
+id="address"
+placeholder="House No, Street, Area"></textarea>
+
+<input
+type="text"
+id="city"
+placeholder="City">
+
+<input
+type="text"
+id="pincode"
+placeholder="Pincode">
+
+<div class="payment">
+
+<h3>Payment Method</h3>
+
+<label>
+
+<input
+type="radio"
+name="pay"
+value="Cash on Delivery"
+checked>
+
+Cash On Delivery
+
+</label>
+
+<label>
+
+<input
+type="radio"
+name="pay"
+value="UPI">
+
+UPI
+
+</label>
+
+<label>
+
+<input
+type="radio"
+name="pay"
+value="Credit Card">
+
+Credit Card
+
+</label>
+
+<label>
+
+<input
+type="radio"
+name="pay"
+value="Debit Card">
+
+Debit Card
+
+</label>
+
+</div>
+
+<div class="bill">
+
+<h3>Order Summary</h3>
+
+<p>
+
+Food Total :
+<span id="foodTotal"></span>
+
+</p>
+
+<p>
+
+Delivery Charge : ₹50
+
+</p>
+
+<p>
+
+GST : ₹30
+
+</p>
+
+<hr>
+
+<h2>
+
+Grand Total :
+<span id="grandTotal"></span>
+
+</h2>
+
+</div>
+
+<button
+class="btn place-btn"
+onclick="confirmOrder()">
+
+Place Order
+
+</button>
+
+</div>
+
+<script src="js/script.js"></script>
+
+</body>
+
+</html>

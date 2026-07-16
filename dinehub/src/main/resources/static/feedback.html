@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>DineHub - Feedback</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">Dine<span>Hub</span></div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="reservation.html">Reserve</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html">Cart</a>
+        <a href="feedback.html" class="active">Feedback</a>
+        <span id="userGreet"></span>
+    </div>
+</div>
+
+<div class="section">
+
+    <div class="form-box">
+
+        <h2>Customer Feedback</h2>
+
+		<div class="form-box">
+		    <h2>Feedback</h2>
+
+		    <div id="msg" style="display:none"></div>
+
+		    <form id="feedbackForm" onsubmit="submitFeedback(event)">
+
+      
+
+            <input type="text" id="name" placeholder="Your Name" required>
+
+            <input type="email" id="email" placeholder="Your Email" required>
+
+            <select id="rating" required>
+                <option value="">Select Rating</option>
+                <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                <option value="4">⭐⭐⭐⭐ Very Good</option>
+                <option value="3">⭐⭐⭐ Good</option>
+                <option value="2">⭐⭐ Fair</option>
+                <option value="1">⭐ Poor</option>
+            </select>
+
+            <textarea
+                id="message"
+                placeholder="Write your feedback..."
+                rows="6"
+                required></textarea>
+
+            <button class="btn" type="submit">
+                Submit Feedback
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<div class="footer">
+    <p>&copy; 2026 <span>DineHub</span>. All rights reserved.</p>
+</div>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>DineHub - Sign Up</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">Dine<span>Hub</span></div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="reservation.html">Reserve</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html">Cart</a>
+        <a href="login.html">Login</a>
+        <span id="userGreet"></span>
+    </div>
+</div>
+
+<div class="section">
+    <div class="form-box">
+        <h2>Sign Up</h2>
+        <div id="msg" style="display:none"></div>
+        <form onsubmit="doSignup(event)">
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="password" id="password" placeholder="Password (min 6 chars)" minlength="6" required>
+            <button type="submit" class="btn">Sign Up</button>
+        </form>
+        <p>Already have an account? <a href="login.html">Login</a></p>
+    </div>
+</div>
+
+<div class="footer">
+    <p>&copy; 2026 <span>DineHub</span>. All rights reserved.</p>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

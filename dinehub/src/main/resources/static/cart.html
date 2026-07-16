@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>DineHub - Cart</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.cart-box{
+
+width:80%;
+margin:40px auto;
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 0 15px rgba(0,0,0,.15);
+
+}
+
+.cart-item{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px;
+border-bottom:1px solid #ddd;
+
+}
+
+.cart-item button{
+
+background:red;
+color:white;
+border:none;
+padding:8px 15px;
+border-radius:5px;
+cursor:pointer;
+
+}
+
+#totalBox{
+
+margin-top:20px;
+font-size:22px;
+font-weight:bold;
+color:#ff6b35;
+
+}
+
+.buttons{
+
+margin-top:30px;
+display:flex;
+gap:20px;
+
+}
+
+.buttons button{
+
+flex:1;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+<div class="logo">
+
+Dine<span>Hub</span>
+
+</div>
+
+<div class="nav-links">
+
+<a href="index.html">Home</a>
+<a href="menu.html">Menu</a>
+<a href="reservation.html">Reserve</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="cart.html" class="active">Cart</a>
+<a href="feedback.html">Feedback</a>
+
+<span id="userGreet"></span>
+
+</div>
+
+</div>
+
+<div class="cart-box">
+
+<h2 style="text-align:center;color:#ff6b35;">
+
+🛒 Your Cart
+
+</h2>
+
+<div id="cartList">
+
+</div>
+
+<div id="totalBox">
+
+</div>
+
+<div class="buttons">
+
+<button
+class="btn"
+onclick="clearCart()">
+
+Clear Cart
+
+</button>
+
+<button
+class="btn"
+onclick="goCheckout()">
+
+Proceed To Checkout
+
+</button>
+
+</div>
+
+</div>
+
+<script src="js/script.js"></script>
+
+</body>
+
+</html>
